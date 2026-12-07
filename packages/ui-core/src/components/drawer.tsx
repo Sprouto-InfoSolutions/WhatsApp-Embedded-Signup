@@ -1,7 +1,7 @@
 "use client"
 
 import { AnimatePresence, motion } from "motion/react"
-import { use } from "react"
+import { use, useState } from "react"
 import type {
   DialogProps,
   DialogTriggerProps,
@@ -12,7 +12,6 @@ import type {
 import {
   Button as ButtonPrimitive,
   Dialog,
-  DialogTrigger,
   Heading,
   ModalOverlay,
   Modal as ModalPrimitive,
@@ -25,7 +24,34 @@ import { Button, type ButtonProps } from "./button"
 const DrawerRoot = motion.create(ModalPrimitive)
 const DrawerOverlay = motion.create(ModalOverlay)
 
-const Drawer = (props: DialogTriggerProps) => <DialogTrigger {...props} />
+const Drawer = ({
+  isOpen,
+  defaultOpen = false,
+  onOpenChange,
+  children,
+}: DialogTriggerProps) => {
+  const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen)
+  const open = isOpen ?? uncontrolledOpen
+  const setOpen = (next: boolean) => {
+    if (isOpen === undefined) setUncontrolledOpen(next)
+    onOpenChange?.(next)
+  }
+  // DialogTrigger always mounts PressResponder for a button child. These drawers
+  // are opened by external buttons, so that responder has nothing to attach to.
+  return (
+    <OverlayTriggerStateContext.Provider
+      value={{
+        isOpen: open,
+        setOpen,
+        open: () => setOpen(true),
+        close: () => setOpen(false),
+        toggle: () => setOpen(!open),
+      }}
+    >
+      {children}
+    </OverlayTriggerStateContext.Provider>
+  )
+}
 
 interface DrawerContentProps
   extends Omit<
