@@ -4,7 +4,7 @@ import { Button } from "./components/button";
 import { cn } from "../../lib/utils";
 import { ArrowDownIcon } from "lucide-react";
 import type { ComponentProps } from "react";
-import { useCallback } from "react";
+import { useCallback, useEffect } from "react";
 import { StickToBottom, useStickToBottomContext } from "use-stick-to-bottom";
 
 export type ConversationProps = ComponentProps<typeof StickToBottom>;
@@ -67,6 +67,24 @@ export const ConversationEmptyState = ({
     )}
   </div>
 );
+
+/** Scrolls to the latest message when `watch` changes to a non-empty value. */
+export function ConversationScrollToBottom({ watch }: { watch: string }) {
+  const { scrollToBottom } = useStickToBottomContext();
+  useEffect(() => {
+    if (!watch) return;
+    let second = 0;
+    const first = requestAnimationFrame(() => {
+      scrollToBottom();
+      second = requestAnimationFrame(() => scrollToBottom());
+    });
+    return () => {
+      cancelAnimationFrame(first);
+      cancelAnimationFrame(second);
+    };
+  }, [watch, scrollToBottom]);
+  return null;
+}
 
 export type ConversationScrollButtonProps = ComponentProps<typeof Button>;
 
