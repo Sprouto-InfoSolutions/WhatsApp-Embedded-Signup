@@ -523,7 +523,7 @@
   }
 
   .otp-slot-shake {
-    animation: otp-slot-shake 420ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    animation: otp-slot-shake 650ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
   }
 
   @keyframes otp-slot-drop {
@@ -532,18 +532,204 @@
       opacity: 1;
     }
     100% {
-      transform: translate3d(0, 16px, 0) rotate(10deg);
+      transform: translate3d(0, 28px, 0) rotate(14deg);
       opacity: 0;
     }
   }
 
   .otp-slot-drop {
-    animation: otp-slot-drop 260ms ease-in forwards;
+    animation: otp-slot-drop 560ms cubic-bezier(0.4, 0, 1, 1) forwards;
+  }
+
+  @keyframes otp-slot-pop {
+    0% {
+      transform: scale(0.86);
+    }
+    70% {
+      transform: scale(1.06);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  .otp-slot-pop {
+    animation: otp-slot-pop 300ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  @keyframes otp-digit-in {
+    0% {
+      opacity: 0;
+      transform: translateY(7px) scale(0.82);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  .otp-digit-in {
+    animation: otp-digit-in 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  @keyframes otp-orbit-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .otp-orbit {
+    position: relative;
+    width: 6.25rem;
+    height: 6.25rem;
+    margin-inline: auto;
+    animation: otp-orbit-spin 2.6s linear infinite;
+  }
+
+  .otp-orbit-pill {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0.95rem;
+    height: 1.55rem;
+    margin-top: -0.775rem;
+    margin-left: -0.475rem;
+    border-radius: 999px;
+    opacity: calc(0.38 + (var(--otp-i) / var(--otp-n)) * 0.62);
+    background: linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--brand-green) 68%, white),
+      var(--brand-green)
+    );
+    transform: rotate(calc(var(--otp-i) * 360deg / var(--otp-n)))
+      translate(0, -2.25rem);
+  }
+
+  @keyframes otp-success-pop {
+    0% {
+      transform: scale(0.72);
+      opacity: 0;
+    }
+    70% {
+      transform: scale(1.06);
+      opacity: 1;
+    }
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  .otp-success-pop {
+    animation: otp-success-pop 280ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  @keyframes otp-success-morph {
+    0% {
+      transform: scale(0.3) rotate(-140deg);
+      opacity: 0;
+    }
+    60% {
+      transform: scale(1.1) rotate(8deg);
+      opacity: 1;
+    }
+    100% {
+      transform: scale(1) rotate(0deg);
+      opacity: 1;
+    }
+  }
+
+  .otp-success-morph {
+    animation: otp-success-morph 950ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  /* check stroke draws in after the badge lands */
+  @keyframes otp-check-draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  .otp-check-draw {
+    stroke-dasharray: 1;
+    animation: otp-check-draw 550ms ease-out 700ms both;
+  }
+
+  /* typed char: reel of 3 rows scrolls up, landing on the real one */
+  @keyframes otp-roll {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(-83.3333%);
+    }
+  }
+
+  .otp-roll {
+    animation: otp-roll 700ms cubic-bezier(0.22, 0.9, 0.3, 1) both;
+  }
+
+  /* verifying: slots fan in from a flat row into the orbit ring */
+  @keyframes otp-orbit-gather {
+    from {
+      transform: rotate(0deg)
+        translate(
+          calc((var(--otp-i) - (var(--otp-n) - 1) / 2) * 1.4rem),
+          0
+        );
+    }
+  }
+
+  .otp-orbit-pill {
+    animation: otp-orbit-gather 1200mscubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  /* sending: flap swings shut, envelope hops */
+  @keyframes otp-env-flap {
+    from {
+      transform: scaleY(-1);
+    }
+    to {
+      transform: scaleY(1);
+    }
+  }
+
+  @keyframes otp-env-hop {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    45% {
+      transform: translateY(-10px);
+    }
+  }
+
+  .otp-env {
+    animation: otp-env-hop 600ms ease-out 2000ms both;
+  }
+
+  .otp-env-flap {
+    transform-box: fill-box;
+    transform-origin: 50% 0;
+    animation: otp-env-flap 1100ms ease-in-out 900ms both;
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .otp-roll,
+    .otp-env,
+    .otp-env-flap,
+    .otp-check-draw,
+    .otp-orbit-pill,
     .otp-slot-shake,
-    .otp-slot-drop {
+    .otp-slot-drop,
+    .otp-slot-pop,
+    .otp-digit-in,
+    .otp-orbit,
+    .otp-success-pop,
+    .otp-success-morph {
       animation: none;
     }
   }

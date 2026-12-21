@@ -24,12 +24,14 @@ import { chatSafeRehypePlugins } from "./chat-safe-rehype";
 export type MessageProps = HTMLAttributes<HTMLDivElement> & {
   from: UIMessage["role"];
   assistantAvatar?: string | React.ReactNode;
+  assistantAvatarAlt?: string;
 };
 
 export const Message = ({
   className,
   from,
   assistantAvatar,
+  assistantAvatarAlt = "Assistant",
   children,
   ...props
 }: MessageProps) => {
@@ -51,7 +53,7 @@ export const Message = ({
           {isAvatarString ? (
             <img
               src={assistantAvatar as string}
-              alt="Assistant"
+              alt={assistantAvatarAlt}
               className="w-full h-full object-cover"
               loading="lazy"
               decoding="async"
