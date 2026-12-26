@@ -355,11 +355,7 @@ export const MessageResponse = memo(
       mode={mode}
       // Omit rehype-raw; sanitize + harden http(s)/mailto/tel (see chat-safe-rehype)
       rehypePlugins={rehypePlugins ?? chatSafeRehypePlugins}
-      linkSafety={{
-        enabled: true,
-        onLinkCheck: () => Promise.resolve(true),
-        renderModal: () => null,
-      }}
+      linkSafety={{ enabled: false }}
       className={cn(
         "size-full [&>*:first-child]:mt-0 [&>*:last-child]:mb-0",
         className,
