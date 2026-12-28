@@ -6,7 +6,7 @@
       "dependsOn": ["^build"],
       "inputs": ["$TURBO_DEFAULT$", ".env*"],
       "outputs": [".next/**", "!.next/cache/**", "public/embed/agent-widget.js"],
-      "env": ["NODE_ENV"]
+      "env": ["NODE_ENV", "API_UPLOAD_PROXY_URL"]
     },
     "lint": {
       "dependsOn": ["^lint"],
